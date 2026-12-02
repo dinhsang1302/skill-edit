@@ -1,0 +1,36 @@
+{
+  "ten": "Ví dụ — TikTok hộp đen chữ vàng",
+  "mo_ta": "Mẫu để tham khảo cấu trúc. Khi cài, Claude viết style.json riêng từ mô tả / clip mẫu của người dùng.",
+  "nguon": "mô tả bằng lời",
+  "khung": "9x16",
+  "chu": {
+    "font_chinh": ["Arial Bold"],
+    "font_nhan": ["Verdana Bold"],
+    "font_phu": ["Georgia Italic"],
+    "mau": "#FFFFFF",
+    "mau_nhan": "#FFD400",
+    "mau_phu": "#FFFFFF",
+    "vien": "#000000",
+    "do_day_vien": 4,
+    "bong": true,
+    "viet_hoa": true
+  },
+  "phu_de": {
+    "bat": true,
+    "font": ["Arial Bold"],
+    "co_ngang": 58,
+    "co_doc": 50,
+    "y_ngang": 0.84,
+    "y_doc": 0.68,
+    "mau": "#FFFFFF",
+    "mau_keyword": "#FFD400",
+    "vien": "#000000",
+    "nen": "#000000B3",
+    "viet_hoa": false
+  },
+  "chu_dong": {"bat": true, "hieu_ung": "pop", "vao": 0.25, "ra": 0.2, "dung_toi_thieu": 1.0, "muc_do": "vua"},
+  "hinh": {"mau": "trung_tinh", "zoom_cham": true, "chuyen_canh": "cat_thang"},
+  "nhip": {"cat_lang": 0.3, "chen_moi_giay": 3},
+  "nhac": "auto:groove",
+  "ghi_chu": "Keyword vàng mỗi câu 1 từ; chữ động chỉ cho số liệu và tên sản phẩm."
+}

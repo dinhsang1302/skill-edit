@@ -1,0 +1,26 @@
+#!/bin/bash
+# Cài Skill Edit trên Mac (Apple Silicon) và tạo thư mục làm việc. Windows: dùng setup.ps1
+# Dùng:  bash setup.sh [thư_mục_làm_việc=~/Movies/SkillEdit]     (chạy lại an toàn, thiếu gì cài nấy)
+set -e
+SK="$(cd "$(dirname "$0")" && pwd)"
+WS="${1:-$HOME/Movies/SkillEdit}"
+echo "== 1/5 Homebrew"
+command -v brew >/dev/null || { echo "Chưa có Homebrew → cài theo https://brew.sh rồi chạy lại."; exit 1; }
+echo "== 2/5 ffmpeg + Python 3.12"
+brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
+brew list python@3.12 >/dev/null 2>&1 || brew install python@3.12
+echo "== 3/5 Thư mục làm việc: $WS"
+mkdir -p "$WS"/{projects,assets/music,scripts}
+rsync -a "$SK/scripts/" "$WS/scripts/"
+cp "$SK/VERSION" "$WS/.skill_version"
+[ -f "$WS/CLAUDE.md" ] || sed -e "s#{{SK}}#$SK#g" -e "s#{{PY}}#.venv/bin/python#g" -e "s#{{REVEAL}}#open -R <file>#g" \
+  "$SK/templates/CLAUDE.md.tpl" > "$WS/CLAUDE.md"
+echo "== 4/5 Python (.venv): numpy scipy pillow mlx-whisper"
+[ -x "$WS/.venv/bin/python" ] || "$(brew --prefix python@3.12)/bin/python3.12" -m venv "$WS/.venv"
+"$WS/.venv/bin/pip" install -q --upgrade pip
+"$WS/.venv/bin/pip" install -q numpy scipy pillow mlx-whisper
+echo "== Nhạc nền có giấy phép (Mixkit) → assets/music/_downloaded"
+(cd "$WS" && .venv/bin/python scripts/music.py --install) || echo "  (chưa tải được nhạc — chạy lại setup khi có mạng)"
+echo "== 5/5 Kiểm tra"
+cd "$WS" && .venv/bin/python scripts/check_env.py
+echo; echo "Tiếp theo: hỏi người dùng style (CAI-DAT.md bước 6) → style.json"; echo "Chạy thử: cd \"$WS\" && .venv/bin/python scripts/demo_project.py"; echo "Mở Claude Code: cd \"$WS\" && claude"
