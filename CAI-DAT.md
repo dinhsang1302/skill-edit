@@ -1,11 +1,11 @@
 # CÀI ĐẶT TỰ ĐỘNG — Skill Edit
 
 > **Cách dùng:** mở Claude Code, kéo file này vào (hoặc dán đường dẫn) rồi gõ:
-> **"Cài Skill Edit theo file này cho anh."**
-> Claude đọc file, tự cài từng phần, **hỏi anh muốn edit theo style nào** (anh mô tả bằng lời hoặc ném clip mẫu), rồi chạy thử ra 1 clip theo đúng style đó.
-> Anh chỉ phải làm tay ở chỗ ghi **[ANH TỰ LÀM]**.
+> **"Cài Skill Edit theo file này."**
+> Claude đọc file, tự cài từng phần, **hỏi bạn muốn edit theo style nào** (bạn mô tả bằng lời hoặc ném clip mẫu), rồi chạy thử ra 1 clip theo đúng style đó.
+> Bạn chỉ phải làm tay ở chỗ ghi **[BẠN TỰ LÀM]**.
 
-Skill Edit **không kèm sẵn style hay font nào**. Chữ dùng font có sẵn trong máy. Phong cách là do anh mô tả hoặc học từ clip mẫu.
+Skill Edit **không kèm sẵn style hay font nào**. Chữ dùng font có sẵn trong máy. Phong cách do bạn mô tả hoặc học từ clip mẫu.
 
 ---
 
@@ -13,7 +13,7 @@ Skill Edit **không kèm sẵn style hay font nào**. Chữ dùng font có sẵn
 
 ### Bước 1 — Nhận máy
 - Chạy `uname -s`. `Darwin` là Mac. `MINGW`/`MSYS`/`CYGWIN` hoặc lệnh lỗi là Windows (Claude Code trên Windows chạy Bash qua Git Bash).
-- Mac: chạy `uname -m`. Ra `x86_64` (Mac Intel) → báo: "máy Intel không chạy được nhận giọng mlx; vẫn dựng được nếu anh gửi sẵn lời thoại". Vẫn cài tiếp.
+- Mac: chạy `uname -m`. Ra `x86_64` (Mac Intel) → báo: "máy Intel không chạy được nhận giọng mlx; vẫn dựng được nếu bạn gửi sẵn lời thoại". Vẫn cài tiếp.
 - `$SK` = thư mục chứa file này. `$WS` = thư mục làm việc: Mac `~/Movies/SkillEdit`, Windows `%USERPROFILE%\Videos\SkillEdit`.
   Người dùng muốn để chỗ khác thì dùng chỗ đó.
 
@@ -25,7 +25,7 @@ Claude Code chỉ tự nhận skill nằm trong `~/.claude/skills/`:
 ### Bước 3 — Phần mềm nền (kiểm từng món, thiếu món nào cài món đó)
 | Món | Kiểm | Mac | Windows |
 |---|---|---|---|
-| Trình cài gói | `brew --version` / `winget --version` | Thiếu Homebrew → **[ANH TỰ LÀM]** vì cần mật khẩu máy: đưa lệnh `! /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`, chờ xong rồi làm tiếp | Thiếu winget → **[ANH TỰ LÀM]**: cài "App Installer" từ Microsoft Store |
+| Trình cài gói | `brew --version` / `winget --version` | Thiếu Homebrew → **[BẠN TỰ LÀM]** vì cần mật khẩu máy: đưa lệnh `! /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`, chờ xong rồi làm tiếp | Thiếu winget → **[BẠN TỰ LÀM]**: cài "App Installer" từ Microsoft Store |
 | ffmpeg | `ffmpeg -version` | `brew install ffmpeg` | `winget install --id Gyan.FFmpeg -e` |
 | Python 3.12 | Mac `brew list python@3.12` · Win `py -3.12 --version` | `brew install python@3.12` | `winget install --id Python.Python.3.12 -e` |
 | Git (chỉ Windows) | `git --version` | — | `winget install --id Git.Git -e` |
@@ -66,7 +66,7 @@ Dòng `(tuỳ)` không phải lỗi. Ví dụ không có GPU thì vẫn dựng b
 
 ### Bước 6 — HỎI STYLE người dùng → viết `$WS/style.json` (bắt buộc, đừng bỏ qua)
 Hỏi **một lần**, gộp gọn:
-> "Anh muốn clip edit theo kiểu nào? Anh có thể:
+> "Bạn muốn clip edit theo kiểu nào? Bạn có thể:
 > (1) **mô tả bằng lời**: kênh đăng, khung dọc/ngang, chữ to hay ít chữ, màu chủ đạo, phụ đề kiểu gì, nhịp nhanh/chậm, nhạc vui/sang/trầm…
 > (2) **ném 1–3 clip mẫu** muốn làm giống (đường dẫn file)
 > (3) **gửi đoạn chữ/caption mẫu** (vd. cách viết hoa, emoji, keyword nhấn)

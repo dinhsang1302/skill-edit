@@ -7,9 +7,9 @@ Skill không kèm font hay style dựng sẵn: chữ dùng font có sẵn trong 
 ### Cách nhanh (khuyên dùng)
 1. Cài **Claude Code** (bước 1b bên dưới nếu chưa có).
 2. Mở Claude Code, kéo file **`CAI-DAT.md`** vào khung chat và gõ:
-   > Cài Skill Edit theo file này cho anh.
+   > Cài Skill Edit theo file này.
 3. Claude tự kiểm tra máy, cài phần thiếu, rồi **hỏi style** (xem mục 2), cho xem ảnh và clip 3 s xem trước, cuối cùng chạy thử ra 1 clip theo style đó. Claude chỉ dừng hỏi khi máy Mac chưa có Homebrew (cần mật khẩu máy).
-   Lúc đó Claude đưa lệnh, anh gõ `!` + lệnh đó vào khung chat để tự chạy.
+   Lúc đó Claude đưa lệnh, bạn gõ `!` + lệnh đó vào khung chat để tự chạy.
 
 ### 1b. Cài Claude Code (nếu chưa có)
 **Mac** (Terminal):
@@ -48,18 +48,18 @@ Muốn Claude tự nhận skill ở mọi thư mục: chép thư mục skill và
 | Font | không cài: dùng font có sẵn của máy (Arial, Georgia, Verdana… hoặc font bạn đã cài) | như Mac (Arial, Segoe UI, Tahoma…) |
 
 ## 2. Chọn style (lúc cài, hoặc bất cứ lúc nào muốn đổi)
-Claude hỏi anh muốn edit kiểu nào. Có 3 cách trả lời, kết hợp được:
+Claude hỏi bạn muốn edit kiểu nào. Có 3 cách trả lời, kết hợp được:
 - **Mô tả bằng lời**, ví dụ: *"TikTok dọc, chữ to đậm viết hoa, keyword vàng, phụ đề có hộp đen mờ, chữ nảy lên, nhịp nhanh, nhạc sôi động"*.
 - **Ném clip mẫu**: *"edit giống clip này: ~/Downloads/mau.mp4"*. Claude đo nhịp cắt, màu hình, xem khung hình để đoán kiểu chữ, rồi chọn font gần giống nhất **trong máy**.
 - **Gửi chữ mẫu**: caption/tiêu đề mẫu để Claude học cách viết hoa, chọn keyword.
 
-Claude ghi kết quả vào `style.json`, render `style_preview/preview.png` + `preview.mp4` cho anh duyệt. Anh góp ý ("chữ nhỏ lại", "đổi màu nhấn sang đỏ") thì Claude sửa tới khi ưng.
+Claude ghi kết quả vào `style.json`, render `style_preview/preview.png` + `preview.mp4` cho bạn duyệt. Bạn góp ý ("chữ nhỏ lại", "đổi màu nhấn sang đỏ") thì Claude sửa tới khi ưng.
 Đổi style sau này: *"đổi style, đây là clip mẫu mới …"*. Style cũ được lưu ở `styles/` để dùng lại.
 
 ## 3. Dựng một clip
 1. Mở Claude Code tại thư mục làm việc: Mac `cd ~/Movies/SkillEdit && claude`, Windows `cd "$env:USERPROFILE\Videos\SkillEdit"; claude`.
 2. Gõ yêu cầu, ví dụ:
-   > Dùng Skill Edit dựng clip từ file `~/Desktop/review.mp4`, khung 9:16, ~45 s, đăng TikTok. Ảnh sản phẩm ở `~/Desktop/anh/`.
+   > Dùng Skill Edit dựng clip từ file `~/Desktop/review.mp4`, khung 9:16, ~45 s, đăng TikTok. Ảnh sản phẩm ở `~/Desktop/hinh/`.
 
    Có kịch bản thì dán kèm, chữ trên màn hình sẽ bám nguyên văn kịch bản.
 3. Claude làm lần lượt: tạo dự án `projects/<ngày>_<Ten>/` và chép file vào → soát nguồn → nhận giọng, hỏi lại từ không chắc

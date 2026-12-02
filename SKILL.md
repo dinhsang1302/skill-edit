@@ -1,11 +1,11 @@
 ---
 name: skill-edit
-description: Skill Edit — dựng clip video có người nói (review, giới thiệu sản phẩm, hướng dẫn, vlog) ra MP4 theo STYLE RIÊNG của người dùng (mô tả bằng lời hoặc học từ clip mẫu họ đưa, lưu ở style.json). Gồm cắt theo lời, bỏ khoảng lặng, phụ đề tiếng Việt có keyword màu, chữ động, nhạc nền có giấy phép duck theo giọng, chuẩn âm -14 LUFS. Không kèm font hay style dựng sẵn — dùng font có sẵn trong máy. Tự kiểm tra máy và tự cài thứ còn thiếu (theo CAI-DAT.md). Dùng khi người dùng nói "Skill Edit", "skill edit", "dựng clip", "edit video", "edit giống clip này", "đổi style edit", hoặc đưa file video và nhờ cắt + thêm phụ đề + chữ + nhạc. Chạy trên macOS (Apple Silicon) và Windows; khung 16:9 hoặc 9:16.
+description: Skill Edit — dựng video tự động từ clip quay thô thành video hoàn chỉnh theo phong cách riêng của người dùng (mô tả bằng lời hoặc học từ clip mẫu). Cắt gọn theo lời, phụ đề tiếng Việt, chữ động, nhạc nền có giấy phép, âm lượng chuẩn; khung 16:9 và 9:16, macOS và Windows. Dùng khi người dùng nói "Skill Edit", "dựng clip", "edit video", "edit giống clip này", "đổi style edit", hoặc đưa file video và nhờ dựng.
 ---
 
 # Skill Edit
 
-Dựng clip người nói: **cắt gọn theo lời → phụ đề → chữ nhấn → nhạc → MP4**, theo **style của người dùng** trong `style.json`.
+Dựng video tự động: **clip quay thô → cắt gọn → phụ đề → chữ nhấn → nhạc → MP4**, theo **phong cách của người dùng** lưu trong `style.json`.
 Skill không có style hay font dựng sẵn. Trả lời người dùng bằng tiếng Việt, ngắn, kết luận trước.
 
 `$SK` = thư mục skill này (thường `~/.claude/skills/skill-edit`). `$WS` = thư mục làm việc: Mac `~/Movies/SkillEdit`, Windows `%USERPROFILE%\Videos\SkillEdit`.
@@ -19,7 +19,7 @@ Máy đạt khi có đủ 4 điều kiện:
 - `<python> $WS/scripts/check_env.py` in "KẾT QUẢ: đủ để dựng.";
 - `$WS/style.json` đã có.
 
-Thiếu máy → **làm theo `$SK/CAI-DAT.md`** (tự cài, chỉ dừng ở chỗ ghi [ANH TỰ LÀM]).
+Thiếu máy → **làm theo `$SK/CAI-DAT.md`** (tự cài, chỉ dừng ở chỗ ghi [BẠN TỰ LÀM]).
 Thiếu `style.json` → làm **Bước 6 của CAI-DAT.md**: hỏi style bằng lời / clip mẫu / chữ mẫu → viết `style.json` → preview → người dùng duyệt.
 
 ## Đổi / thêm style

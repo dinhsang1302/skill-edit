@@ -1,31 +1,44 @@
 # Skill Edit
 
-Skill cho Claude Code dựng clip có người nói ra MP4 **theo style riêng của bạn**: cắt gọn theo lời, phụ đề tiếng Việt, chữ động, nhạc nền có giấy phép, chuẩn âm -14 LUFS.
-Không kèm font hay style dựng sẵn. Lúc cài, Claude hỏi bạn muốn edit kiểu gì: mô tả bằng lời, gửi chữ mẫu, hoặc ném clip mẫu để Claude học theo.
-Chạy trên Mac (Apple Silicon) và Windows; khung 16:9 hoặc 9:16.
+**Skill dựng video tự động cho Claude Code.** Đưa vào clip quay thô, nhận về video hoàn chỉnh: cắt gọn, phụ đề, chữ nhấn, nhạc nền, theo đúng phong cách bạn muốn.
 
-## Cài
+## Tính năng
+- **Dựng theo phong cách riêng.** Mô tả bằng lời hoặc đưa clip mẫu, Claude học theo và áp cho mọi video sau.
+- **Cắt gọn tự động.** Nhận giọng tiếng Việt, bỏ khoảng lặng, giữ mạch nói tự nhiên.
+- **Phụ đề và chữ động.** Phụ đề có từ khoá nổi bật; chữ nhấn với nhiều kiểu hiện (mờ, nảy, trượt, trồi).
+- **Âm thanh chuẩn.** Nhạc nền có giấy phép, tự nhỏ khi có giọng nói, âm lượng chuẩn nền tảng (-14 LUFS).
+- **Mọi khung hình.** Ngang 16:9 (YouTube, Facebook) và dọc 9:16 (TikTok, Reels, Shorts).
+- **Xem trước, sửa bằng lời.** Duyệt bản nháp, góp ý bằng câu nói, mỗi lần sửa là một phiên bản mới.
+
+## Cài đặt
+**1. Tải skill**
 ```bash
+# macOS
 git clone https://github.com/dinhsang1302/skill-edit ~/.claude/skills/skill-edit
 ```
 ```powershell
+# Windows
 git clone https://github.com/dinhsang1302/skill-edit "$env:USERPROFILE\.claude\skills\skill-edit"
 ```
-Rồi mở Claude Code, kéo file [`CAI-DAT.md`](CAI-DAT.md) vào và gõ: **"Cài Skill Edit theo file này cho anh."**
-Claude tự cài ffmpeg, Python, thư viện, model nhận giọng, nhạc nền → hỏi style → cho xem trước → chạy thử ra 1 clip.
+**2. Để Claude tự cài phần còn lại.** Mở Claude Code, kéo file [`CAI-DAT.md`](CAI-DAT.md) vào và gõ:
+> Cài Skill Edit theo file này.
 
-## Dựng clip
+Claude sẽ kiểm tra máy, cài các công cụ cần thiết, hỏi phong cách bạn muốn, cho xem trước, rồi dựng thử một clip mẫu.
+
+## Sử dụng
+```bash
+cd ~/Movies/SkillEdit && claude
 ```
-cd ~/Movies/SkillEdit && claude          # Windows: cd "$env:USERPROFILE\Videos\SkillEdit"; claude
-```
-> Dùng Skill Edit dựng clip từ file `<đường dẫn>`.
-> Đổi style: *"đổi style, edit giống clip này: `<đường dẫn clip mẫu>`"*.
+> Dùng Skill Edit dựng clip từ file `~/Desktop/review.mp4`, khung 9:16.
 
-Hướng dẫn đầy đủ: [`HUONG-DAN.md`](HUONG-DAN.md).
+> Đổi phong cách, edit giống clip này: `~/Downloads/mau.mp4`.
 
-## Nội dung gói
-- `CAI-DAT.md`: cài + hỏi style để Claude tự làm · `HUONG-DAN.md`: hướng dẫn dùng · `SKILL.md`: điểm vào của skill
-- `style.example.json`: cấu trúc file style · `setup.sh` (Mac), `setup.ps1` (Windows) · `references/quy-trinh.md`
-- `scripts/`: `e365.py` (thư viện), `build_template.py`, `style_ref.py` (phân tích clip mẫu), `fonts.py` (font có sẵn trong máy), `style_preview.py`, `transcribe.py`, `words_to_caps.py`, `music.py`, `qc.py`, `contact_sheet.py`, `new_project.py`, `check_env.py`, `demo_project.py`
+Xem hướng dẫn chi tiết tại [`HUONG-DAN.md`](HUONG-DAN.md).
 
-Không có: font kèm theo, style dựng sẵn, Codex vẽ ảnh, lọc tạp âm, chống rung, che biển số, CapCut, canh trần CPU.
+## Yêu cầu
+- macOS (Apple Silicon) hoặc Windows 10/11 (khuyến nghị GPU NVIDIA)
+- Claude Code với tài khoản Claude Pro/Max hoặc API key
+- Khoảng 5 GB dung lượng trống
+
+## Giấy phép tài nguyên
+Nhạc nền dùng thư viện Mixkit (Mixkit Free License). Phông chữ dùng font có sẵn trên máy, skill không phân phối font.
